@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .assembler import assemble_text
+from .codec import encode_program
 
 
 def _fields(instruction) -> dict[str, int]:
@@ -27,7 +28,11 @@ def main() -> int:
     program = assemble_text(args.source.read_text(encoding="utf-8"))
     fields = [_fields(instruction) for instruction in program]
     rendered = json.dumps(fields, ensure_ascii=False, indent=2)
-    args.output.write_text(rendered + "\n", encoding="utf-8")
+    machine_code = encode_program(program)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_bytes(machine_code)
+    print(f"Размер двоичного файла: {len(machine_code)} байт")
     if args.test:
         print(rendered)
+        print(" ".join(f"0x{byte:02X}" for byte in machine_code))
     return 0
