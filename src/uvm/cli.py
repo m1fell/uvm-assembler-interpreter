@@ -4,14 +4,12 @@ import argparse
 import json
 from pathlib import Path
 
-from .assembler import assemble_text
+from .assembler import COMMANDS, NO_ARGUMENT, assemble_text
 from .codec import encode_program
 
 
 def _fields(instruction) -> dict[str, int]:
     """Convert an instruction into the documented A/B field mapping."""
-    from .isa import COMMANDS, NO_ARGUMENT
-
     if instruction.operation in NO_ARGUMENT:
         return {"A": NO_ARGUMENT[instruction.operation]}
     opcode = COMMANDS[instruction.operation][0]
@@ -36,3 +34,7 @@ def main() -> int:
         print(rendered)
         print(" ".join(f"0x{byte:02X}" for byte in machine_code))
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
