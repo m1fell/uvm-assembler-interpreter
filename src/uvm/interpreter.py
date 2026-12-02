@@ -45,7 +45,15 @@ class Machine:
             self._check_address(address)
             self.memory[address] = value
         elif opcode == GT_OPCODE:
-            raise AssemblyError("Команда gt появится на этапе 4.")
+            self._execute_greater_than(operand)
+
+    def _execute_greater_than(self, offset: int | None) -> None:
+        """Compare memory at popped address plus offset with next stack item."""
+        address = self._pop() + offset
+        self._check_address(address)
+        first = self.memory[address]
+        second = self._pop()
+        self.stack.append(int(first > second))
 
     def run(self) -> list[int]:
         """Decode and execute all instructions, returning final data memory."""

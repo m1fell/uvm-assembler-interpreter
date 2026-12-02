@@ -17,6 +17,12 @@ class InterpreterTests(unittest.TestCase):
         self.assertEqual(machine.stack, [54])
         self.assertEqual(machine.memory[101], 54)
 
+    def test_greater_than_reads_memory_by_stack_address(self):
+        source = "push(150)\npush(100)\nstore()\npush(92)\npush(0)\ngt(100)"
+        machine = Machine(encode_program(assemble_text(source)))
+        machine.run()
+        self.assertEqual(machine.stack, [1])
+
 
 if __name__ == "__main__":
     unittest.main()
