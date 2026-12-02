@@ -5,7 +5,13 @@ import csv
 from pathlib import Path
 
 from .codec import decode_field
-from .isa import AssemblyError, GT_OPCODE, LOAD_OPCODE, PUSH_OPCODE, STORE_OPCODE
+from .isa import (
+    AssemblyError,
+    GT_OPCODE,
+    LOAD_OPCODE,
+    PUSH_OPCODE,
+    STORE_OPCODE,
+)
 
 MEMORY_SIZE = 65536
 CSV_ENCODING = "utf-8"

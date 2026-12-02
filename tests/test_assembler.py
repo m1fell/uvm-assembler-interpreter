@@ -33,7 +33,8 @@ class AssemblerTests(unittest.TestCase):
                  ("gt(689)", bytes.fromhex("EF 58 01"))]
         for source, expected in cases:
             with self.subTest(source=source):
-                self.assertEqual(encode_program(assemble_text(source)), expected)
+                result = encode_program(assemble_text(source))
+                self.assertEqual(result, expected)
 
 
 if __name__ == "__main__":

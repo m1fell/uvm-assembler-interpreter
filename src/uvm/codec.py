@@ -29,8 +29,12 @@ def encode_program(program: list[Instruction]) -> bytes:
     return b"".join(encode_instruction(item) for item in program)
 
 
-def decode_field(data: bytes, offset: int, size: int) -> int:
-    """Read one unsigned little-endian instruction field or report truncation."""
+def decode_field(
+    data: bytes,
+    offset: int,
+    size: int,
+) -> int:
+    """Read an unsigned little-endian field or report truncation."""
     end = offset + size
     if end > len(data):
         raise AssemblyError("Файл заканчивается внутри команды.")

@@ -5,6 +5,7 @@ import unittest
 from uvm.assembler import assemble_text
 from uvm.codec import encode_program
 from uvm.interpreter import Machine
+from pathlib import Path
 
 
 class InterpreterTests(unittest.TestCase):
@@ -22,6 +23,13 @@ class InterpreterTests(unittest.TestCase):
         machine = Machine(encode_program(assemble_text(source)))
         machine.run()
         self.assertEqual(machine.stack, [1])
+
+    def test_vector_task_matches_expected_memory(self):
+        source_path = Path("examples/vector_gt.asm")
+        source = source_path.read_text(encoding="utf-8")
+        machine = Machine(encode_program(assemble_text(source)))
+        memory = machine.run()
+        self.assertEqual(memory[200:206], [0, 0, 1, 0, 1, 0])
 
 
 if __name__ == "__main__":
